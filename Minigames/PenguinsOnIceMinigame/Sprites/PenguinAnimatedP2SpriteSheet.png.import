@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crfohhtkodd2h"
-path="res://.godot/imported/pinguino1.png-966b915b8ceb35ac4357c2bb7f8a5996.ctex"
+uid="uid://dlr2rc7xg4h4f"
+path="res://.godot/imported/PenguinAnimatedP2SpriteSheet.png-2f3c20944a6f4ab161ec732f488a7296.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/PenguinsOnIceMinigame/Sprites/pinguino1.png"
-dest_files=["res://.godot/imported/pinguino1.png-966b915b8ceb35ac4357c2bb7f8a5996.ctex"]
+source_file="res://Minigames/PenguinsOnIceMinigame/Sprites/PenguinAnimatedP2SpriteSheet.png"
+dest_files=["res://.godot/imported/PenguinAnimatedP2SpriteSheet.png-2f3c20944a6f4ab161ec732f488a7296.ctex"]
 
 [params]
 
