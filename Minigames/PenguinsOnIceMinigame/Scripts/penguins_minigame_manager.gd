@@ -3,11 +3,13 @@ extends Node
 signal timer_ended
 signal metronome_ended # For points
 signal submetronome_ended # For animations
+signal player_stepped(player, success)
 
 @onready var minigame_timer: Timer = $MinigameTimer
 @onready var metronome_timer: Timer = $MetronomeTimer
 @onready var submetronome_timer: Timer = $SubMetronomeTimer
-
+@onready var players_array: Array[Node2D] = [$Player1PenguinPosition, $Player2PenguinPosition, $Player3PenguinPosition, $Player4PenguinPosition]
+@onready var black_circle: Node2D = $BlackCircle
 
 var rhythm_points_array: Array[float] = [-1.0, -1.0, -1.0, -1.0]
 var is_step_taken_array: Array[float] = [false, false, false, false]
@@ -28,6 +30,10 @@ func setup_minigame(minigame_time, players_ids, number_of_steps) -> void:
 	#TODO countdown with rhythm (1, 2, 3, and!)
 	players_ids_array = players_ids
 	_setup_array(players_ids)
+	_setup_player_sprites(players_ids)
+	await get_tree().create_timer(1).timeout
+	black_circle.start_anim_player()
+	await get_tree().create_timer(1).timeout
 	_setup_metronome(minigame_time, number_of_steps)
 	_setup_timer(minigame_time)
 
@@ -40,6 +46,12 @@ func _setup_timer(minigame_time) -> void:
 func _setup_array(players_ids) -> void:
 	for player_id in players_ids:
 		rhythm_points_array[player_id] = 0.0
+
+
+func _setup_player_sprites(players_ids) -> void:
+	for player_id in players_ids:
+		players_array[player_id].get_child(0).show()
+		players_array[player_id].get_child(1).hide()
 
 
 func _setup_metronome(minigame_time, number_of_steps) -> void:
@@ -95,12 +107,13 @@ func on_player_pressed(player_id) -> void:
 		else:
 			print("player " + str(player_id) + " success!")
 			rhythm_points_array[player_id] += time_between_steps - metronome_timer.time_left
+		player_stepped.emit(player_id, true)
 	else:
 		_player_failed_step(player_id, true)
 
 
-
 func _player_failed_step(player_id, is_from_input) -> void:
+	player_stepped.emit(player_id, false)
 	if is_from_input:
 		print(str(player_id) + " failure, too soon") # when the player makes an input and fails, always collides with next
 	else:
